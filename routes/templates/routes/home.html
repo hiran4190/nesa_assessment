@@ -1,28 +1,44 @@
 {% extends 'routes/base.html' %}
 {% block title %}Flight Routes - Home{% endblock %}
+
 {% block content %}
 <div class="hero">
-  <h1>✈ Flight Routes System</h1>
+  <h1>
+    <i class="fas fa-plane-departure" style="margin-right:12px"></i>
+    Flight Routes System
+  </h1>
   <p>Binary tree-based airport route management & analysis</p>
 </div>
+
 <div class="grid-3">
   <a href="{% url 'node_list' %}" class="feature-card">
-    <div class="icon">🏢</div>
+    <div class="icon">
+      <i class="fas fa-map-marker-alt"></i>
+    </div>
     <h3>Manage Airports</h3>
     <p>Add, edit and delete airport nodes in the route tree</p>
   </a>
+  
   <a href="{% url 'nth_node' %}" class="feature-card">
-    <div class="icon">🔍</div>
+    <div class="icon">
+      <i class="fas fa-route"></i>
+    </div>
     <h3>Find Airport Path</h3>
     <p>Search any airport and see the full path & distance from root</p>
   </a>
+  
   <a href="{% url 'longest_node' %}" class="feature-card">
-    <div class="icon">📏</div>
+    <div class="icon">
+      <i class="fas fa-road"></i>
+    </div>
     <h3>Longest Route</h3>
     <p>Discover which airport is farthest from the root node</p>
   </a>
+  
   <a href="{% url 'between_airports' %}" class="feature-card">
-    <div class="icon">🗺</div>
+    <div class="icon">
+      <i class="fas fa-exchange-alt"></i>
+    </div>
     <h3>Between Two Airports</h3>
     <p>Find the shortest path & distance between any two airports</p>
   </a>

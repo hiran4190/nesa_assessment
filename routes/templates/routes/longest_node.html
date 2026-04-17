@@ -1,33 +1,69 @@
 {% extends 'routes/base.html' %}
 {% block title %}Longest Route{% endblock %}
+
 {% block content %}
 <div class="card">
-  <h2>📏 Airports Ranked by Distance from Root</h2>
-  <p style="color:#64748b;margin-bottom:1rem">The longer the total path from root, the farther the airport.</p>
+  <h2>
+    <i class="fas fa-road" style="margin-right:12px"></i>
+    Airports Ranked by Distance from Root
+  </h2>
+  
+  <p style="color:#64748b;margin-bottom:1rem">
+    The longer the total path from root, the farther the airport.
+  </p>
+
   <table>
-    <thead><tr><th>#</th><th>Airport</th><th>Parent</th><th>Position</th><th>Total Distance from Root</th></tr></thead>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Airport</th>
+        <th>Parent</th>
+        <th>Position</th>
+        <th>Total Distance from Root</th>
+      </tr>
+    </thead>
     <tbody>
     {% for node, dist in ranked %}
       <tr>
         <td>
-          {% if forloop.counter == 1 %}<span class="rank-badge rank-1">1</span>
-          {% elif forloop.counter == 2 %}<span class="rank-badge rank-2">2</span>
-          {% elif forloop.counter == 3 %}<span class="rank-badge rank-3">3</span>
-          {% else %}<span class="rank-badge rank-other">{{ forloop.counter }}</span>{% endif %}
+          {% if forloop.counter == 1 %}
+            <span class="rank-badge rank-1">1</span>
+          {% elif forloop.counter == 2 %}
+            <span class="rank-badge rank-2">2</span>
+          {% elif forloop.counter == 3 %}
+            <span class="rank-badge rank-3">3</span>
+          {% else %}
+            <span class="rank-badge rank-other">{{ forloop.counter }}</span>
+          {% endif %}
         </td>
-        <td><span class="badge badge-blue">{{ node.code }}</span></td>
+        
+        <td>
+          <span class="badge badge-blue">
+            <i class="fas fa-plane" style="margin-right:6px"></i>
+            {{ node.code }}
+          </span>
+        </td>
+        
         <td>{{ node.parent.code|default:"— Root" }}</td>
         <td>{{ node.position|default:"—" }}</td>
+        
         <td>
           {% if forloop.counter == 1 %}
-            <strong style="color:#38bdf8;font-size:1.1rem">{{ dist }} km</strong> 🏆
+            <strong style="color:#0ea5e9;font-size:1.15rem">
+              {{ dist }} km 
+              <i class="fas fa-trophy" style="margin-left:8px;color:#f59e0b"></i>
+            </strong>
           {% else %}
             {{ dist }} km
           {% endif %}
         </td>
       </tr>
     {% empty %}
-      <tr><td colspan="5" style="text-align:center;color:#64748b;padding:2rem">No airports found.</td></tr>
+      <tr>
+        <td colspan="5" style="text-align:center;color:#64748b;padding:2rem">
+          <i class="fas fa-info-circle"></i> No airports found.
+        </td>
+      </tr>
     {% endfor %}
     </tbody>
   </table>

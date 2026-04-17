@@ -1,36 +1,65 @@
 {% extends 'routes/base.html' %}
 {% block title %}Between Two Airports{% endblock %}
+
 {% block content %}
 <div class="card">
-  <h2>🗺 Shortest Path Between Two Airports</h2>
+  <h2>
+    <i class="fas fa-exchange-alt" style="margin-right:10px"></i>
+    Shortest Path Between Two Airports
+  </h2>
+  
   <form method="get" style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap">
     <div class="form-group" style="margin:0;flex:1;min-width:150px">
       <label>From Airport</label>
       {{ form.source }}
     </div>
-    <div style="font-size:1.5rem;color:#64748b;padding-bottom:.3rem">→</div>
+    
+    <div style="font-size:1.8rem;color:#64748b;padding-bottom:.4rem">
+      <i class="fas fa-arrow-right"></i>
+    </div>
+    
     <div class="form-group" style="margin:0;flex:1;min-width:150px">
       <label>To Airport</label>
       {{ form.target }}
     </div>
-    <button type="submit" class="btn btn-primary">Find Path</button>
+    
+    <button type="submit" class="btn btn-primary">
+      <i class="fas fa-search"></i> Find Path
+    </button>
   </form>
 </div>
 
 {% if result %}
 <div class="card">
   <h2>
-    Path: <span style="color:#38bdf8">{{ result.src.code }}</span>
-    → <span style="color:#34d399">{{ result.tgt.code }}</span>
+    <i class="fas fa-route" style="margin-right:10px"></i>
+    Path: 
+    <span style="color:#0ea5e9">{{ result.src.code }}</span>
+    <span style="color:#64748b; margin:0 8px">→</span>
+    <span style="color:#10b981">{{ result.tgt.code }}</span>
   </h2>
+  
   <div class="path-chain">
     {% for node in result.path %}
-      <span class="path-node">{{ node.code }}</span>
-      {% if not forloop.last %}<span class="path-arrow">→</span>{% endif %}
+      <span class="path-node">
+        <i class="fas fa-plane" style="margin-right:6px; font-size:0.95rem"></i>
+        {{ node.code }}
+      </span>
+      {% if not forloop.last %}
+        <span class="path-arrow">→</span>
+      {% endif %}
     {% endfor %}
   </div>
-  <p style="margin-top:1rem">Shortest distance: <span class="stat-big">{{ result.distance }} km</span></p>
-  <p style="color:#64748b;font-size:.9rem;margin-top:.5rem">Hops: {{ result.path|length }} airports</p>
+  
+  <p style="margin-top:1.2rem">
+    Shortest distance: 
+    <span class="stat-big">{{ result.distance }} km</span>
+  </p>
+  
+  <p style="color:#64748b;font-size:.9rem;margin-top:.5rem">
+    <i class="fas fa-layer-group"></i> 
+    Hops: {{ result.path|length }} airports
+  </p>
 </div>
 {% endif %}
 {% endblock %}

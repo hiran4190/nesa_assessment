@@ -1,9 +1,31 @@
+# Copy and run this entire block
+@"
+# Django
+*.log
+*.pot
+*.pyc
 __pycache__/
-*.py[cod]
-*.egg-info/
-dist/
-build/
-.env
+db.sqlite3
+db.sqlite3-journal
+
+# Virtual Environment
 venv/
 env/
-*.log
+ENV/
+
+# Environment variables
+.env
+
+# Media files
+media/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python cache
+*.py[cod]
+__pycache__/
+"@ | Out-File -Encoding utf8 .gitignore

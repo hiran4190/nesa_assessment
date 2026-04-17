@@ -1,13 +1,26 @@
 {% extends 'routes/base.html' %}
 {% block title %}Delete Airport{% endblock %}
+
 {% block content %}
 <div class="card" style="max-width:450px;margin:0 auto;text-align:center">
-  <h2>🗑 Delete Airport</h2>
-  <p style="color:#94a3b8;margin:1rem 0">Are you sure you want to delete airport <strong style="color:#f87171">{{ node.code }}</strong>?</p>
-  <form method="post" style="display:flex;gap:.8rem;justify-content:center;margin-top:1.5rem">
+  <h2>
+    <i class="fas fa-trash-alt" style="margin-right:12px; color:#ef4444"></i>
+    Delete Airport
+  </h2>
+  
+  <p style="color:#64748b; margin:1.5rem 0 2rem">
+    Are you sure you want to delete airport 
+    <strong style="color:#ef4444">{{ node.code }}</strong>?
+  </p>
+  
+  <form method="post" style="display:flex;gap:.8rem;justify-content:center">
     {% csrf_token %}
-    <button type="submit" class="btn btn-danger">Yes, Delete</button>
-    <a href="{% url 'node_list' %}" class="btn btn-secondary">Cancel</a>
+    <button type="submit" class="btn btn-danger">
+      <i class="fas fa-trash"></i> Yes, Delete
+    </button>
+    <a href="{% url 'node_list' %}" class="btn btn-secondary">
+      <i class="fas fa-arrow-left"></i> Cancel
+    </a>
   </form>
 </div>
 {% endblock %}
