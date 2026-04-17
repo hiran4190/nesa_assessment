@@ -1,0 +1,26 @@
+{% extends 'routes/base.html' %}
+{% block title %}Airports{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>🏢 All Airports <a href="{% url 'node_create' %}" class="btn btn-success" style="float:right;font-size:.85rem">+ Add New</a></h2>
+  <table>
+    <thead><tr><th>Code</th><th>Parent</th><th>Distance from Parent</th><th>Position</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for node in nodes %}
+      <tr>
+        <td><span class="badge badge-blue">{{ node.code }}</span></td>
+        <td>{{ node.parent.code|default:"— (Root)" }}</td>
+        <td>{% if node.parent %}{{ node.distance_from_parent }} km{% else %}—{% endif %}</td>
+        <td>{{ node.position|default:"—" }}</td>
+        <td>
+          <a href="{% url 'node_edit' node.pk %}" class="btn btn-secondary" style="padding:.3rem .7rem;font-size:.8rem">Edit</a>
+          <a href="{% url 'node_delete' node.pk %}" class="btn btn-danger" style="padding:.3rem .7rem;font-size:.8rem">Delete</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" style="text-align:center;color:#64748b;padding:2rem">No airports yet. <a href="{% url 'node_create' %}" style="color:#38bdf8">Add one</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

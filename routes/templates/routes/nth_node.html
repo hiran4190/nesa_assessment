@@ -1,0 +1,41 @@
+{% extends 'routes/base.html' %}
+{% block title %}Find Airport Path{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>🔍 Find Airport — Path from Root</h2>
+  <form method="get" style="display:flex;gap:1rem;align-items:flex-end;flex-wrap:wrap">
+    <div class="form-group" style="margin:0;flex:1;min-width:200px">
+      <label>Airport Code</label>
+      {{ form.airport_code }}
+    </div>
+    <button type="submit" class="btn btn-primary">Search</button>
+  </form>
+</div>
+
+{% if result %}
+<div class="card">
+  <h2>Result: Airport <span style="color:#38bdf8">{{ result.node.code }}</span></h2>
+  <p style="color:#64748b;margin-bottom:1rem">Full path from root to this airport:</p>
+  <div class="path-chain">
+    {% for node, dist in result.path %}
+      <span class="path-node" title="{{ dist }} km from root">{{ node.code }}</span>
+      {% if not forloop.last %}<span class="path-arrow">→</span>{% endif %}
+    {% endfor %}
+  </div>
+  <p style="margin-top:1rem">Total distance from root: <span class="stat-big">{{ result.total }} km</span></p>
+  <table style="margin-top:1rem;max-width:400px">
+    <thead><tr><th>Step</th><th>Airport</th><th>Leg Distance</th><th>Cumulative</th></tr></thead>
+    <tbody>
+    {% for node, cum in result.path %}
+      <tr>
+        <td>{{ forloop.counter }}</td>
+        <td><span class="badge badge-blue">{{ node.code }}</span></td>
+        <td>{% if forloop.first %}— (Root){% else %}{{ node.distance_from_parent }} km{% endif %}</td>
+        <td>{{ cum }} km</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}
